@@ -72,16 +72,17 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.92);backdr
 .ig-stats strong{font-family:var(--head);font-size:1.4rem;color:var(--white);font-weight:600;margin-right:4px}
 @media(min-width:720px){.hero{padding:88px 0 96px}.hero-meta{grid-template-columns:1fr 1fr;max-width:640px}}
 
-/* Bukti kerja */
-.grid4{display:grid;gap:16px;grid-template-columns:1fr}
+/* Bukti kerja: tampil penuh tanpa crop */
+.grid4{display:grid;gap:16px;grid-template-columns:1fr;align-items:start}
 @media(min-width:640px){.grid4{grid-template-columns:1fr 1fr}}
 .shot{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color .25s}
 .shot:hover{border-color:var(--gold)}
-.shot .ph{aspect-ratio:3/4;background:#0B0B0D;position:relative;overflow:hidden}
-.shot img{width:100%;height:100%;object-fit:contain;transition:transform .4s ease}
-.shot:hover img{transform:scale(1.02)}
+.shot .ph{background:#09090b;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.shot img{width:100%;height:auto;max-height:640px;object-fit:contain;transition:transform .4s ease}
+.shot:hover img{transform:scale(1.015)}
+.shot .ph.empty{min-height:360px}
 .shot .ph.empty::after{content:attr(data-file);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--muted);font-size:.85rem;background:repeating-linear-gradient(135deg,#17171c,#17171c 12px,#1b1b20 12px,#1b1b20 24px)}
-.shot figcaption{padding:16px 18px}
+.shot figcaption{padding:16px 18px;border-top:1px solid var(--line)}
 .shot h3{font-size:1.15rem;margin-bottom:4px}
 .shot p{color:var(--muted);font-size:.9rem}
 
@@ -208,41 +209,37 @@ footer a{color:var(--gold)}
   </div>
 </section>
 
-<!-- 3. BUKTI KERJA (tepat 4 foto statis) -->
+<!-- 3. BUKTI KERJA (4 foto statis penuh tanpa crop) -->
 <section id="bukti">
   <div class="wrap">
     <h2 class="fade">Bukti kerja</h2>
     <p class="lead fade">Empat contoh pengerjaan dari bengkel Meruya.</p>
 
     <div class="grid4">
-      <!-- FOTO 1 -->
       <figure class="shot fade">
         <div class="ph" data-file="Foto Jaecoo J5 EV tidak termuat">
-          <img src="https://raw.githubusercontent.com/zeekreasi/otopia.meruya/refs/heads/main/SaveClip.App_906457611_1509630334555961_4896384025402846256_n.jpg" alt="Jaecoo J5 EV sebelum dan sesudah Nano Coating dan Detailing" loading="lazy" referrerpolicy="no-referrer">
+          <img src="https://raw.githubusercontent.com/zeekreasi/otopia.meruya/refs/heads/main/SaveClip.App_906457611_1509630334555961_4896384025402846256_n.jpg?v=2" alt="Jaecoo J5 EV sebelum dan sesudah Nano Coating dan Detailing" loading="lazy" referrerpolicy="no-referrer">
         </div>
         <figcaption><h3>Jaecoo J5 EV</h3><p>Nano Coating & Detailing</p></figcaption>
       </figure>
 
-      <!-- FOTO 2 -->
       <figure class="shot fade">
         <div class="ph" data-file="Foto Ruang Mesin tidak termuat">
-          <img src="https://raw.githubusercontent.com/zeekreasi/otopia.meruya/refs/heads/main/SaveClip.App_454656917_17923712246936550_6125931872818427852_n.jpg" alt="Ruang mesin sebelum dan sesudah dibersihkan dan diproteksi" loading="lazy" referrerpolicy="no-referrer">
+          <img src="https://raw.githubusercontent.com/zeekreasi/otopia.meruya/refs/heads/main/SaveClip.App_454656917_17923712246936550_6125931872818427852_n.jpg?v=2" alt="Ruang mesin sebelum dan sesudah dibersihkan dan diproteksi" loading="lazy" referrerpolicy="no-referrer">
         </div>
         <figcaption><h3>Ruang Mesin</h3><p>Pembersihan & Proteksi</p></figcaption>
       </figure>
 
-      <!-- FOTO 3 -->
       <figure class="shot fade">
         <div class="ph" data-file="Foto Trim & Handle Pintu tidak termuat">
-          <img src="https://raw.githubusercontent.com/zeekreasi/otopia.meruya/refs/heads/main/SaveClip.App_565002687_18083851189985682_8349655861077904094_n.jpg" alt="Trim dan handle pintu sebelum dan sesudah detailing kabin" loading="lazy" referrerpolicy="no-referrer">
+          <img src="https://raw.githubusercontent.com/zeekreasi/otopia.meruya/refs/heads/main/SaveClip.App_565002687_18083851189985682_8349655861077904094_n.jpg?v=2" alt="Trim dan handle pintu sebelum dan sesudah detailing kabin" loading="lazy" referrerpolicy="no-referrer">
         </div>
         <figcaption><h3>Trim & Handle Pintu</h3><p>Detailing Kabin</p></figcaption>
       </figure>
 
-      <!-- FOTO 4 -->
       <figure class="shot fade">
         <div class="ph" data-file="Foto Kolong Mobil tidak termuat">
-          <img src="https://raw.githubusercontent.com/zeekreasi/otopia.meruya/refs/heads/main/SaveClip.App_576106442_18366749254087987_6912420187266113888_n.jpg" alt="Kolong mobil sebelum dan sesudah Rust Protection" loading="lazy" referrerpolicy="no-referrer">
+          <img src="https://raw.githubusercontent.com/zeekreasi/otopia.meruya/refs/heads/main/SaveClip.App_576106442_18366749254087987_6912420187266113888_n.jpg?v=2" alt="Kolong mobil sebelum dan sesudah Rust Protection" loading="lazy" referrerpolicy="no-referrer">
         </div>
         <figcaption><h3>Kolong Mobil</h3><p>Rust Protection</p></figcaption>
       </figure>
@@ -404,12 +401,10 @@ footer a{color:var(--gold)}
   var ADDRESS = "Jl. Meruya Ilir Raya No.1, RW.1, Srengseng, Kec. Kembangan, Meruya-Udik, Jakarta Raya 11630";
   var WA = "https://wa.me/message/HLXUMW4VEA3WH1";
 
-  // Link rute Google Maps
   var route = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(ADDRESS);
   document.getElementById("routeBtn").href = route;
   document.querySelectorAll(".routeLink").forEach(function(a){ a.href = route; });
 
-  // Menu mobile
   var burger = document.getElementById("burger"), menu = document.getElementById("mobileMenu");
   burger.addEventListener("click", function(){
     var open = menu.classList.toggle("open");
@@ -419,7 +414,6 @@ footer a{color:var(--gold)}
     a.addEventListener("click", function(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); });
   });
 
-  // Status jam buka (WIB, Selasa–Minggu 08.00–18.00)
   function updateStatus(){
     var el = document.getElementById("status"), tx = document.getElementById("statusText");
     var parts = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jakarta",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
@@ -440,14 +434,12 @@ footer a{color:var(--gold)}
   }
   updateStatus(); setInterval(updateStatus, 60000);
 
-  // Fallback foto jika URL gagal dimuat
   document.querySelectorAll(".shot .ph img").forEach(function(img){
     function fail(){ img.parentNode.classList.add("empty"); img.style.display = "none"; }
     img.addEventListener("error", fail);
     if(img.complete && img.naturalWidth === 0) fail();
   });
 
-  // Penyusun pesan WA
   var selService = document.getElementById("selService"), selSize = document.getElementById("selSize"),
       inCar = document.getElementById("inCar"), preview = document.getElementById("preview"),
       toast = document.getElementById("toast");
@@ -494,7 +486,6 @@ footer a{color:var(--gold)}
     window.open(WA, "_blank", "noopener");
   });
 
-  // Fade-in saat scroll
   var items = document.querySelectorAll(".fade");
   if("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(entries){
